@@ -1,0 +1,11 @@
+services:
+  tv:
+    build: .
+    container_name: tv-dlna
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./tvchannels:/data:ro
+    environment:
+      - PORT=8200
+      - M3U_PATH=/data/channels.m3u
